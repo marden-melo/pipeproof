@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, it } from 'node:test'
@@ -68,7 +68,8 @@ describe('check', { concurrency: 3, skip: isWindows }, () => {
   })
 
   it('shows the line of the source when the command is bundled', async (t) => {
-    const folder = mkdtempSync(join(tmpdir(), 'pipeproof-test-'))
+    // On macOS it is a link, and the source map has the path from the real one.
+    const folder = mkdtempSync(join(realpathSync(tmpdir()), 'pipeproof-test-'))
     t.after(() => rmSync(folder, { recursive: true }))
     const outfile = join(folder, 'bundled.mjs')
     await build({
