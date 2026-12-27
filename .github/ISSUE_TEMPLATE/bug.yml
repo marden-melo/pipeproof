@@ -1,0 +1,27 @@
+name: Something is wrong
+description: pipeproof crashed, accused a command that loses nothing or missed one that does
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and what it printed. Replace private names.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If it was about a cut, show how the command prints and how it ends
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: pipeproof, Node.js and your system
+      placeholder: pipeproof 0.1.0, Node.js 24.21.0, macOS
+    validations:
+      required: true
